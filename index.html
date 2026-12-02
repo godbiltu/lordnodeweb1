@@ -3,7 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Where Is My Bus - West Bengal</title>
+  <title>Where Is My Bus - West Bengal (Map View)</title>
+
+  <!-- Leaflet Map CSS (Free & No API Key Required) -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  />
+
   <style>
     :root {
       --primary: #1565c0;
@@ -33,12 +42,12 @@
       padding: 16px;
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 1000;
       box-shadow: 0 2px 8px rgba(0,0,0,0.12);
     }
 
     .topbar-inner {
-      max-width: 680px;
+      max-width: 720px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
@@ -56,7 +65,7 @@
     }
 
     .container {
-      max-width: 680px;
+      max-width: 720px;
       margin: 16px auto 32px;
       padding: 0 14px;
     }
@@ -143,8 +152,53 @@
       border-radius: 6px;
     }
 
+    /* Map Container */
+    #routeMap {
+      width: 100%;
+      height: 300px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-top: 12px;
+      z-index: 1;
+    }
+
+    .bus-marker-icon {
+      font-size: 24px;
+      line-height: 28px;
+      text-align: center;
+      background: #ffffff;
+      border: 2px solid #1565c0;
+      border-radius: 50%;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    }
+
+    /* View Switch Tabs (Map vs Timeline) */
+    .view-tabs {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .view-tab {
+      flex: 1;
+      padding: 9px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .view-tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
     .timeline { list-style: none; margin: 14px 0 0; padding: 0; }
-    .stop { display: flex; align-items: stretch; min-height: 56px; }
+    .stop { display: flex; align-items: stretch; min-height: 56px; cursor: pointer; }
 
     .marker-col {
       width: 28px;
@@ -181,6 +235,7 @@
 
     @media (max-width: 520px) {
       .form-grid { grid-template-columns: 1fr; }
+      #routeMap { height: 260px; }
     }
   </style>
 </head>
@@ -189,7 +244,7 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">🚌 Where Is My Bus</div>
-      <div class="region-badge">West Bengal • Local</div>
+      <div class="region-badge">West Bengal • Map View</div>
     </div>
   </header>
 
@@ -220,18 +275,30 @@
       <div id="busResults"></div>
     </section>
 
-    <!-- Selected Route Timeline -->
-    <section class="card" id="timelineCard">
+    <!-- Map + Timeline Card -->
+    <section class="card" id="detailsCard">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
         <div>
           <h3 id="busTitle" style="margin:0 0 4px; font-size:17px;"></h3>
           <p id="busMeta" style="margin:0; font-size:13px; color:var(--muted);"></p>
         </div>
-        <select id="demoPosSelect" onchange="renderTimeline()" style="width:auto; padding:7px 10px; font-size:13px;"></select>
+        <select id="demoPosSelect" onchange="updateBusPosition()" style="width:auto; padding:7px 10px; font-size:13px;"></select>
       </div>
+
+      <!-- Interactive Map View -->
+      <div id="routeMap"></div>
+
+      <!-- Stop Timeline -->
       <ul id="timelineList" class="timeline"></ul>
     </section>
   </main>
+
+  <!-- Leaflet Map JS -->
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
 
   <script>
     const wbRoutes = [
@@ -241,15 +308,15 @@
         type: "NH-116 Express / Local",
         frequency: "Every 10–15 mins",
         stops: [
-          { name: "Haldia Township / Chiranjibpur", time: "07:30 AM" },
-          { name: "Haldia City Centre / Durgachak", time: "07:45 AM" },
-          { name: "Sutahata Bus Stand", time: "08:08 AM" },
-          { name: "Chaitanyapur", time: "08:20 AM" },
-          { name: "Mahishadal Cinema More", time: "08:32 AM" },
-          { name: "Nandakumar More", time: "08:48 AM" },
-          { name: "Tamluk Hospital More", time: "09:05 AM" },
-          { name: "Mecheda Station More", time: "09:30 AM" },
-          { name: "Mecheda Central Bus Stand", time: "09:35 AM" }
+          { name: "Haldia Township / Chiranjibpur", time: "07:30 AM", lat: 22.0354, lng: 88.0715 },
+          { name: "Haldia City Centre / Durgachak", time: "07:45 AM", lat: 22.0627, lng: 88.0833 },
+          { name: "Sutahata Bus Stand", time: "08:08 AM", lat: 22.1376, lng: 88.0731 },
+          { name: "Chaitanyapur", time: "08:20 AM", lat: 22.1642, lng: 88.0378 },
+          { name: "Mahishadal Cinema More", time: "08:32 AM", lat: 22.1805, lng: 87.9912 },
+          { name: "Nandakumar More", time: "08:48 AM", lat: 22.1895, lng: 87.9168 },
+          { name: "Tamluk Hospital More", time: "09:05 AM", lat: 22.2974, lng: 87.9218 },
+          { name: "Mecheda Station More", time: "09:30 AM", lat: 22.4165, lng: 87.8615 },
+          { name: "Mecheda Central Bus Stand", time: "09:35 AM", lat: 22.4192, lng: 87.8654 }
         ]
       },
       {
@@ -258,12 +325,12 @@
         type: "Private Local Bus",
         frequency: "Every 20–25 mins",
         stops: [
-          { name: "Haldia Durgachak Bus Stand", time: "08:00 AM" },
-          { name: "Sutahata", time: "08:25 AM" },
-          { name: "Geonkhali More", time: "08:40 AM" },
-          { name: "Mahishadal Rajbari", time: "08:52 AM" },
-          { name: "Tamluk Maniktala More", time: "09:20 AM" },
-          { name: "Mecheda Bus Stand", time: "09:45 AM" }
+          { name: "Haldia Durgachak Bus Stand", time: "08:00 AM", lat: 22.0627, lng: 88.0833 },
+          { name: "Sutahata", time: "08:25 AM", lat: 22.1376, lng: 88.0731 },
+          { name: "Geonkhali More", time: "08:40 AM", lat: 22.2038, lng: 88.0462 },
+          { name: "Mahishadal Rajbari", time: "08:52 AM", lat: 22.1825, lng: 87.9950 },
+          { name: "Tamluk Maniktala More", time: "09:20 AM", lat: 22.2930, lng: 87.9235 },
+          { name: "Mecheda Bus Stand", time: "09:45 AM", lat: 22.4192, lng: 87.8654 }
         ]
       },
       {
@@ -272,12 +339,12 @@
         type: "Private Local Bus",
         frequency: "Every 15–20 mins",
         stops: [
-          { name: "Brajalalchak More", time: "08:00 AM" },
-          { name: "Brajalalchak Bazar", time: "08:06 AM" },
-          { name: "Chaltakhali More", time: "08:15 AM" },
-          { name: "Deulti Stand", time: "08:25 AM" },
-          { name: "Mecheda Station More", time: "08:38 AM" },
-          { name: "Mecheda Bus Stand", time: "08:45 AM" }
+          { name: "Brajalalchak More", time: "08:00 AM", lat: 22.3565, lng: 87.8820 },
+          { name: "Brajalalchak Bazar", time: "08:06 AM", lat: 22.3650, lng: 87.8790 },
+          { name: "Chaltakhali More", time: "08:15 AM", lat: 22.3820, lng: 87.8740 },
+          { name: "Deulti Stand", time: "08:25 AM", lat: 22.4010, lng: 87.8695 },
+          { name: "Mecheda Station More", time: "08:38 AM", lat: 22.4165, lng: 87.8615 },
+          { name: "Mecheda Bus Stand", time: "08:45 AM", lat: 22.4192, lng: 87.8654 }
         ]
       },
       {
@@ -286,10 +353,10 @@
         type: "Local Connector Bus",
         frequency: "Every 15 mins",
         stops: [
-          { name: "Mecheda Bus Stand", time: "08:30 AM" },
-          { name: "Kolaghat Thermal Gate", time: "08:48 AM" },
-          { name: "Kolaghat Station More", time: "08:55 AM" },
-          { name: "Panskura Station Road", time: "09:22 AM" }
+          { name: "Mecheda Bus Stand", time: "08:30 AM", lat: 22.4192, lng: 87.8654 },
+          { name: "Kolaghat Thermal Gate", time: "08:48 AM", lat: 22.4265, lng: 87.8540 },
+          { name: "Kolaghat Station More", time: "08:55 AM", lat: 22.4320, lng: 87.8485 },
+          { name: "Panskura Station Road", time: "09:22 AM", lat: 22.3985, lng: 87.7412 }
         ]
       },
       {
@@ -298,23 +365,11 @@
         type: "Haldia Local Shuttle",
         frequency: "Every 15 mins",
         stops: [
-          { name: "Haldia Gate / Port Township", time: "09:00 AM" },
-          { name: "Durgachak Colony", time: "09:12 AM" },
-          { name: "Kukrahati Ferry Ghat", time: "09:28 AM" },
-          { name: "Sutahata Bazar", time: "09:42 AM" },
-          { name: "Geonkhali Ferry Ghat", time: "10:05 AM" }
-        ]
-      },
-      {
-        region: "Purba Medinipur",
-        name: "Tamluk ↔ Nandigram (via Chandipur)",
-        type: "Private District Bus",
-        frequency: "Every 20 mins",
-        stops: [
-          { name: "Tamluk Bus Stand", time: "08:15 AM" },
-          { name: "Nandakumar More", time: "08:35 AM" },
-          { name: "Chandipur Bazar", time: "09:02 AM" },
-          { name: "Nandigram Bus Stand", time: "09:38 AM" }
+          { name: "Haldia Gate / Port Township", time: "09:00 AM", lat: 22.0354, lng: 88.0715 },
+          { name: "Durgachak Colony", time: "09:12 AM", lat: 22.0627, lng: 88.0833 },
+          { name: "Kukrahati Ferry Ghat", time: "09:28 AM", lat: 22.1745, lng: 88.1112 },
+          { name: "Sutahata Bazar", time: "09:42 AM", lat: 22.1376, lng: 88.0731 },
+          { name: "Geonkhali Ferry Ghat", time: "10:05 AM", lat: 22.2038, lng: 88.0462 }
         ]
       },
       {
@@ -323,12 +378,12 @@
         type: "NH-16 Highway Local",
         frequency: "Every 20 mins",
         stops: [
-          { name: "Howrah New Bus Stand", time: "08:00 AM" },
-          { name: "Santragachi Station", time: "08:20 AM" },
-          { name: "Uluberia", time: "09:05 AM" },
-          { name: "Bagnan Station Road", time: "09:30 AM" },
-          { name: "Kolaghat Bridge More", time: "09:50 AM" },
-          { name: "Mecheda Bus Stand", time: "10:05 AM" }
+          { name: "Howrah New Bus Stand", time: "08:00 AM", lat: 22.5830, lng: 88.3426 },
+          { name: "Santragachi Station", time: "08:20 AM", lat: 22.5818, lng: 88.2835 },
+          { name: "Uluberia", time: "09:05 AM", lat: 22.4735, lng: 88.1052 },
+          { name: "Bagnan Station Road", time: "09:30 AM", lat: 22.4638, lng: 87.9685 },
+          { name: "Kolaghat Bridge More", time: "09:50 AM", lat: 22.4320, lng: 87.8485 },
+          { name: "Mecheda Bus Stand", time: "10:05 AM", lat: 22.4192, lng: 87.8654 }
         ]
       }
     ];
@@ -336,7 +391,23 @@
     let matchingRoutes = [];
     let selectedRouteIdx = 0;
 
-    // Populate autocomplete suggestions for stops
+    // Initialize Leaflet Map
+    const map = L.map("routeMap").setView([22.25, 87.98], 10);
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 18,
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    let routeLayerGroup = L.layerGroup().addTo(map);
+    let busMarker = null;
+
+    const busIcon = L.divIcon({
+      className: "bus-marker-icon",
+      html: "🚌",
+      iconSize: [32, 32],
+      iconAnchor: [16, 16]
+    });
+
     function populateStopsDatalist() {
       const allStops = new Set();
       wbRoutes.forEach(r => r.stops.forEach(s => allStops.add(s.name)));
@@ -364,13 +435,13 @@
 
       if (matchingRoutes.length === 0) {
         heading.textContent = "Available Buses (0)";
-        resultsDiv.innerHTML = `<p style="color:var(--muted); margin:4px 0;">No direct bus found for this route. Try searching Haldia, Mecheda, Tamluk, Brajalalchak, or Howrah.</p>`;
-        document.getElementById("timelineCard").style.display = "none";
+        resultsDiv.innerHTML = `<p style="color:var(--muted); margin:4px 0;">No direct bus found. Try Haldia, Mecheda, Tamluk, Brajalalchak, or Howrah.</p>`;
+        document.getElementById("detailsCard").style.display = "none";
         return;
       }
 
       heading.textContent = `Available Buses (${matchingRoutes.length})`;
-      document.getElementById("timelineCard").style.display = "block";
+      document.getElementById("detailsCard").style.display = "block";
       selectedRouteIdx = 0;
 
       matchingRoutes.forEach((route, idx) => {
@@ -382,13 +453,13 @@
             <div class="bus-item-title">${route.name}</div>
             <div class="bus-item-sub">${route.type} • ${route.frequency}</div>
           </div>
-          <span class="demo-pill">VIEW</span>
+          <span class="demo-pill">MAP + ROUTE</span>
         `;
         resultsDiv.appendChild(div);
       });
 
       setupDemoSelector();
-      renderTimeline();
+      updateBusPosition(true);
     }
 
     function selectRoute(idx) {
@@ -397,7 +468,7 @@
         el.classList.toggle("active", i === idx);
       });
       setupDemoSelector();
-      renderTimeline();
+      updateBusPosition(true);
     }
 
     function setupDemoSelector() {
@@ -407,13 +478,13 @@
       route.stops.forEach((stop, i) => {
         const opt = document.createElement("option");
         opt.value = i;
-        opt.textContent = `Demo: Near ${stop.name}`;
+        opt.textContent = `Bus near: ${stop.name}`;
         sel.appendChild(opt);
       });
       sel.value = Math.min(2, route.stops.length - 1);
     }
 
-    function renderTimeline() {
+    function updateBusPosition(fitBounds = false) {
       const route = matchingRoutes[selectedRouteIdx];
       if (!route) return;
 
@@ -421,19 +492,62 @@
       document.getElementById("busTitle").textContent = route.name;
       document.getElementById("busMeta").textContent = `${route.region} • ${route.type} • ${route.frequency}`;
 
+      // 1. Update Map
+      routeLayerGroup.clearLayers();
+      const latLngs = route.stops.map(s => [s.lat, s.lng]);
+
+      // Draw route polyline
+      const polyline = L.polyline(latLngs, {
+        color: "#1565c0",
+        weight: 5,
+        opacity: 0.75
+      }).addTo(routeLayerGroup);
+
+      // Add stop circles
+      route.stops.forEach((stop, i) => {
+        const color = i < currentIdx ? "#1b873f" : (i === currentIdx ? "#1565c0" : "#6b7280");
+        L.circleMarker([stop.lat, stop.lng], {
+          radius: i === currentIdx ? 8 : 6,
+          fillColor: color,
+          color: "#ffffff",
+          weight: 2,
+          fillOpacity: 1
+        })
+          .bindPopup(`<strong>${stop.name}</strong><br>Scheduled: ${stop.time}`)
+          .addTo(routeLayerGroup);
+      });
+
+      // Place Bus Icon at current stop
+      const activeStop = route.stops[currentIdx];
+      busMarker = L.marker([activeStop.lat, activeStop.lng], { icon: busIcon })
+        .bindPopup(`<strong>🚌 ${route.name}</strong><br>Currently near: ${activeStop.name}`)
+        .addTo(routeLayerGroup);
+
+      if (fitBounds) {
+        map.fitBounds(polyline.getBounds(), { padding: [30, 30] });
+      } else {
+        map.panTo([activeStop.lat, activeStop.lng]);
+      }
+
+      // 2. Update Timeline List
       const listEl = document.getElementById("timelineList");
       listEl.innerHTML = "";
 
       route.stops.forEach((stop, i) => {
         const li = document.createElement("li");
         li.className = "stop";
-        let note = "Upcoming stop";
+        li.onclick = () => {
+          document.getElementById("demoPosSelect").value = i;
+          updateBusPosition(false);
+        };
+
+        let note = "Upcoming stop (Tap to preview bus here)";
         if (i < currentIdx) {
           li.classList.add("passed");
           note = "Departed";
         } else if (i === currentIdx) {
           li.classList.add("current");
-          note = "🚌 Bus is currently near this stop (Sample)";
+          note = "🚌 Bus is currently near this stop";
         }
 
         li.innerHTML = `
