@@ -1,545 +1,460 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Brixcloud | Next-Gen Minecraft Hosting</title>
-    <style>
-        :root {
-            --primary: #FF6600; /* Neon Orange */
-            --bg-dark: #0f0f11;
-            --bg-card: #16161a;
-            --text-main: #ffffff;
-            --text-muted: #a0a0a5;
-            --border-color: #24242b;
-            --success: #2ecc71;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Where Is My Bus - West Bengal</title>
+  <style>
+    :root {
+      --primary: #1565c0;
+      --primary-dark: #0d47a1;
+      --bg: #f3f6fa;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --green: #1b873f;
+      --green-bg: #e6f4ea;
+      --blue-bg: #e8f1fc;
+      --border: #e5e7eb;
+    }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
+    * { box-sizing: border-box; }
 
-        body {
-            background-color: var(--bg-dark);
-            color: var(--text-main);
-            line-height: 1.6;
-        }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
 
-        /* Navigation Bar */
-        header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 20px 8%;
-            background: rgba(15, 15, 17, 0.85);
-            backdrop-filter: blur(12px);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            border-bottom: 1px solid var(--border-color);
-        }
+    .topbar {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      padding: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    }
 
-        .logo {
-            font-size: 26px;
-            font-weight: 800;
-            color: var(--text-main);
-            letter-spacing: 0.5px;
-        }
+    .topbar-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
 
-        .logo span {
-            color: var(--primary);
-        }
+    .brand { font-size: 19px; font-weight: 700; }
 
-        nav a {
-            color: var(--text-muted);
-            text-decoration: none;
-            margin-left: 25px;
-            font-weight: 600;
-            transition: 0.3s;
-        }
+    .region-badge {
+      background: rgba(255,255,255,0.18);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
 
-        nav a:hover, nav a.active {
-            color: var(--primary);
-        }
+    .container {
+      max-width: 680px;
+      margin: 16px auto 32px;
+      padding: 0 14px;
+    }
 
-        /* Hero Landing Section */
-        .hero {
-            padding: 120px 8% 80px;
-            text-align: center;
-            background: radial-gradient(circle at top, rgba(255, 102, 0, 0.12) 0%, transparent 60%);
-        }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
 
-        .hero h1 {
-            font-size: 52px;
-            margin-bottom: 20px;
-            font-weight: 800;
-            letter-spacing: -0.5px;
-        }
+    .card-title {
+      margin: 0 0 12px;
+      font-size: 16px;
+      font-weight: 700;
+    }
 
-        .hero h1 span {
-            color: var(--primary);
-        }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
 
-        .hero p {
-            font-size: 19px;
-            color: var(--text-muted);
-            max-width: 650px;
-            margin: 0 auto 35px;
-        }
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
 
-        .btn {
-            display: inline-block;
-            background-color: var(--primary);
-            color: white;
-            padding: 14px 35px;
-            border-radius: 6px;
-            text-decoration: none;
-            font-weight: bold;
-            transition: 0.3s;
-            border: none;
-            cursor: pointer;
-        }
+    select, input {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 14px;
+      background: #fff;
+      color: var(--text);
+    }
 
-        .btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(255, 102, 0, 0.4);
-        }
+    .btn-find {
+      grid-column: 1 / -1;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 13px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 4px;
+    }
 
-        /* Header Feature Badges */
-        .header-features {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 20px;
-            padding: 40px 8%;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
+    .btn-find:active { background: var(--primary-dark); }
 
-        .feat-box {
-            background-color: var(--bg-card);
-            border: 1px solid var(--border-color);
-            padding: 20px;
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
+    .bus-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
 
-        .feat-box .icon {
-            font-size: 24px;
-        }
+    .bus-item.active {
+      border-color: var(--primary);
+      background: var(--blue-bg);
+    }
 
-        .feat-box div h4 {
-            font-size: 16px;
-            font-weight: 700;
-            margin-bottom: 2px;
-        }
+    .bus-item-title { font-weight: 700; font-size: 15px; }
+    .bus-item-sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
 
-        .feat-box div p {
-            font-size: 13px;
-            color: var(--text-muted);
-        }
+    .demo-pill {
+      background: var(--green-bg);
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 8px;
+      border-radius: 6px;
+    }
 
-        /* Pricing Area */
-        .pricing-section {
-            padding: 80px 8% 40px;
-            text-align: center;
-        }
+    .timeline { list-style: none; margin: 14px 0 0; padding: 0; }
+    .stop { display: flex; align-items: stretch; min-height: 56px; }
 
-        .section-title {
-            font-size: 38px;
-            margin-bottom: 10px;
-            font-weight: 800;
-        }
+    .marker-col {
+      width: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-right: 12px;
+    }
 
-        .section-subtitle {
-            color: var(--text-muted);
-            margin-bottom: 50px;
-            font-size: 16px;
-        }
+    .dot {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: #9ca3af;
+      margin-top: 4px;
+    }
 
-        .tier-title {
-            text-align: left;
-            font-size: 22px;
-            font-weight: 700;
-            margin: 40px auto 20px;
-            max-width: 1100px;
-            color: var(--text-muted);
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
+    .line { width: 3px; flex: 1; background: #d1d5db; margin: 3px 0; }
+    .stop:last-child .line { display: none; }
+    .stop.passed .dot, .stop.passed .line { background: var(--green); }
+    .stop.current .dot {
+      background: var(--primary);
+      box-shadow: 0 0 0 4px rgba(21, 101, 192, 0.22);
+    }
 
-        .pricing-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 25px;
-            max-width: 1100px;
-            margin: 0 auto;
-        }
+    .stop-content { flex: 1; padding: 4px 10px 12px; border-radius: 10px; }
+    .stop.current .stop-content { background: var(--blue-bg); padding: 8px 12px; margin-bottom: 8px; }
+    .stop-header { display: flex; justify-content: space-between; gap: 8px; }
+    .stop-name { font-size: 15px; font-weight: 600; }
+    .stop.current .stop-name { color: var(--primary-dark); font-weight: 700; }
+    .stop-time { font-size: 12px; font-weight: 600; color: var(--muted); }
+    .stop-note { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .stop.current .stop-note { color: var(--primary); font-weight: 600; }
 
-        .price-card {
-            background-color: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 10px;
-            padding: 30px 20px;
-            text-align: left;
-            position: relative;
-            transition: 0.3s;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-
-        .price-card:hover {
-            transform: translateY(-4px);
-            border-color: var(--primary);
-        }
-
-        .price-card.featured {
-            border: 2px solid var(--primary);
-            box-shadow: 0 4px 15px rgba(255, 102, 0, 0.15);
-        }
-
-        .badge {
-            position: absolute;
-            top: 15px;
-            right: 15px;
-            background-color: var(--primary);
-            color: white;
-            font-size: 11px;
-            padding: 3px 9px;
-            border-radius: 20px;
-            font-weight: bold;
-        }
-
-        .card-header h3 {
-            font-size: 20px;
-            margin-bottom: 10px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .price {
-            font-size: 28px;
-            font-weight: 800;
-            color: var(--text-main);
-            margin-bottom: 20px;
-            border-bottom: 1px solid var(--border-color);
-            padding-bottom: 15px;
-        }
-
-        .price span {
-            font-size: 14px;
-            color: var(--text-muted);
-            font-weight: normal;
-        }
-
-        .specs-list {
-            list-style: none;
-            margin-bottom: 25px;
-        }
-
-        .specs-list li {
-            margin-bottom: 10px;
-            font-size: 14px;
-            color: var(--text-muted);
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .specs-list li span {
-            color: var(--text-main);
-            font-weight: 600;
-        }
-
-        .velocity-addon {
-            background: rgba(46, 204, 113, 0.1);
-            border: 1px solid rgba(46, 204, 113, 0.3);
-            color: var(--success);
-            padding: 8px;
-            border-radius: 6px;
-            font-size: 12px;
-            font-weight: 700;
-            margin-top: -10px;
-            margin-bottom: 15px;
-            text-align: center;
-        }
-
-        .card-footer .btn {
-            width: 100%;
-            text-align: center;
-            padding: 10px 20px;
-            font-size: 14px;
-        }
-
-        /* Custom / Flat Pricing Info Box */
-        .custom-plans-box {
-            max-width: 1100px;
-            margin: 60px auto 20px;
-            background-color: var(--bg-card);
-            border: 1px dashed var(--border-color);
-            border-radius: 10px;
-            padding: 30px;
-            text-align: center;
-        }
-
-        .custom-plans-box h3 {
-            font-size: 22px;
-            margin-bottom: 15px;
-        }
-
-        .custom-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 15px;
-            margin-top: 20px;
-        }
-
-        .custom-item {
-            background: rgba(255, 255, 255, 0.02);
-            padding: 12px;
-            border-radius: 6px;
-            border: 1px solid var(--border-color);
-            font-size: 15px;
-        }
-
-        /* Footer Area */
-        footer {
-            text-align: center;
-            padding: 40px;
-            border-top: 1px solid var(--border-color);
-            color: var(--text-muted);
-            font-size: 14px;
-            margin-top: 80px;
-        }
-    </style>
+    @media (max-width: 520px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body>
 
-    <!-- Header Navigation -->
-    <header>
-        <div class="logo">Brix<span>.cloud</span></div>
-        <nav>
-            <a href="#" class="active">Home</a>
-            <a href="#plans">Plans</a>
-            <a href="https://discord.com/channels/1459543372657201321/1480552939167809558">Support</a>
-        </nav>
-    </header>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">🚌 Where Is My Bus</div>
+      <div class="region-badge">West Bengal • Local</div>
+    </div>
+  </header>
 
-    <!-- Hero Area -->
-    <section class="hero">
-        <h1>Brix.cloud Minecraft Hosting</h1>
-        <p>Premium hosting architecture designed to handle severe player traffic, enterprise-grade proxies, and custom networks smoothly.</p>
-        <a href="#plans" class="btn">Deploy Server Today</a>
+  <main class="container">
+    <!-- From / To Search Card -->
+    <section class="card">
+      <h2 class="card-title">Search Local Buses</h2>
+      <div class="form-grid">
+        <div>
+          <label for="fromInput">From Stop</label>
+          <input type="text" id="fromInput" list="stopsList" placeholder="e.g., Haldia, Brajalalchak" value="Haldia" />
+        </div>
+
+        <div>
+          <label for="toInput">To Stop</label>
+          <input type="text" id="toInput" list="stopsList" placeholder="e.g., Mecheda, Tamluk" value="Mecheda" />
+        </div>
+
+        <datalist id="stopsList"></datalist>
+
+        <button type="button" class="btn-find" onclick="findLocalBuses()">🔍 Find Local Bus</button>
+      </div>
     </section>
 
-    <!-- Top Infrastructure Feature Row -->
-    <section class="header-features">
-        <div class="feat-box">
-            <span class="icon">🌐</span>
-            <div>
-                <h4>Premium Datacenters</h4>
-                <p>Top-Notch Performance & Progress</p>
-            </div>
-        </div>
-        <div class="feat-box">
-            <span class="icon">💾</span>
-            <div>
-                <h4>Ultra-fast Storage</h4>
-                <p>Pure NVMe SSD Infrastructure</p>
-            </div>
-        </div>
-        <div class="feat-box">
-            <span class="icon">🛡️</span>
-            <div>
-                <h4>Reliable Infrastructure</h4>
-                <p>Maximum Uptime & Performance Stability</p>
-            </div>
-        </div>
-        <div class="feat-box">
-            <span class="icon">🎮</span>
-            <div>
-                <h4>Advanced Mitigation</h4>
-                <p>17 Tbit Heavy DDoS Protection</p>
-            </div>
-        </div>
+    <!-- Matching Buses List -->
+    <section class="card">
+      <h2 class="card-title" id="resultsHeading">Available Buses</h2>
+      <div id="busResults"></div>
     </section>
 
-    <!-- Dynamic Pricing Section -->
-    <section class="pricing-section" id="plans">
-        <h2 class="section-title">Server Deployment Plans</h2>
-        <p class="section-subtitle">Select the performance config tier that fits your community needs</p>
-
-        <!-- STARTER PLANS -->
-        <div class="tier-title">🟢 Starter Plans</div>
-        <div class="pricing-grid">
-            
-            <!-- Dirt Plan -->
-            <div class="price-card">
-                <div class="card-header">
-                    <h3>🔰 Dirt</h3>
-                    <div class="price">₹250 <span>/ month</span></div>
-                </div>
-                <ul class="specs-list">
-                    <li>⚡ CPU: <span>70% Limit</span></li>
-                    <li>📟 Processor: <span>AMD EPYC 7763</span></li>
-                    <li>💾 RAM: <span>2 GB DDR4</span></li>
-                    <li>📦 Storage: <span>25 GB NVMe SSD</span></li>
-                    <li>🎁 Features: <span>0 Allocations, 1 Backup</span></li>
-                </ul>
-                <div class="card-footer">
-                    <a href="https://discord.com/channels/1459543372657201321/1480552939167809558" class="btn">Select Plan</a>
-                </div>
-            </div>
-
-            <!-- Iron Plan -->
-            <div class="price-card">
-                <div class="card-header">
-                    <h3>🧟 Iron</h3>
-                    <div class="price">₹500 <span>/ month</span></div>
-                </div>
-                <ul class="specs-list">
-                    <li>⚡ CPU: <span>180% Limit</span></li>
-                    <li>📟 Processor: <span>AMD EPYC 7763</span></li>
-                    <li>💾 RAM: <span>4 GB DDR4</span></li>
-                    <li>📦 Storage: <span>50 GB NVMe SSD</span></li>
-                    <li>🎁 Features: <span>1 Allocation, 2 Backups</span></li>
-                </ul>
-                <div class="card-footer">
-                    <a href="https://discord.com/channels/1459543372657201321/1480552939167809558" class="btn">Select Plan</a>
-                </div>
-            </div>
-
-            <!-- Lapis Plan -->
-            <div class="price-card">
-                <div class="card-header">
-                    <h3>🛡️ Lapis</h3>
-                    <div class="price">₹750 <span>/ month</span></div>
-                </div>
-                <div class="velocity-addon">🛡️ Free 17 Tbit DDoS Protected Velocity Server</div>
-                <ul class="specs-list">
-                    <li>⚡ CPU: <span>200% Limit</span></li>
-                    <li>📟 Processor: <span>AMD EPYC 7763</span></li>
-                    <li>💾 RAM: <span>6 GB DDR4</span></li>
-                    <li>📦 Storage: <span>75 GB NVMe SSD</span></li>
-                    <li>🎁 Features: <span>1 Allocation, 2 Backups</span></li>
-                </ul>
-                <div class="card-footer">
-                    <a href="https://discord.com/channels/1459543372657201321/1480552939167809558" class="btn">Select Plan</a>
-                </div>
-            </div>
-
+    <!-- Selected Route Timeline -->
+    <section class="card" id="timelineCard">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <div>
+          <h3 id="busTitle" style="margin:0 0 4px; font-size:17px;"></h3>
+          <p id="busMeta" style="margin:0; font-size:13px; color:var(--muted);"></p>
         </div>
-
-        <!-- HIGH-PERFORMANCE PLANS -->
-        <div class="tier-title">🌟 High-Performance Plans</div>
-        <div class="pricing-grid">
-
-            <!-- Diamond Plan -->
-            <div class="price-card featured">
-                <div class="badge">POPULAR</div>
-                <div class="card-header">
-                    <h3>👾 Diamond</h3>
-                    <div class="price">₹1,000 <span>/ month</span></div>
-                </div>
-                <div class="velocity-addon">🛡️ Free 17 Tbit DDoS Protected Velocity Server</div>
-                <ul class="specs-list">
-                    <li>⚡ CPU: <span>250% Limit</span></li>
-                    <li>📟 Processor: <span>AMD EPYC 7763</span></li>
-                    <li>💾 RAM: <span>8 GB DDR4</span></li>
-                    <li>📦 Storage: <span>100 GB NVMe SSD</span></li>
-                    <li>🎁 Features: <span>2 Allocations, 2 Backups</span></li>
-                </ul>
-                <div class="card-footer">
-                    <a href="https://discord.com/channels/1459543372657201321/1480552939167809558" class="btn">Select Plan</a>
-                </div>
-            </div>
-
-            <!-- Redstone Plan -->
-            <div class="price-card">
-                <div class="card-header">
-                    <h3>☠️ Redstone</h3>
-                    <div class="price">₹1,250 <span>/ month</span></div>
-                </div>
-                <div class="velocity-addon">🛡️ Free 17 Tbit DDoS Protected Velocity Server</div>
-                <ul class="specs-list">
-                    <li>⚡ CPU: <span>300% Limit</span></li>
-                    <li>📟 Processor: <span>AMD EPYC 7763</span></li>
-                    <li>💾 RAM: <span>10 GB DDR4</span></li>
-                    <li>📦 Storage: <span>120 GB NVMe SSD</span></li>
-                    <li>🎁 Features: <span>2 Allocations, 2 Backups</span></li>
-                </ul>
-                <div class="card-footer">
-                    <a href="https://discord.com/channels/1459543372657201321/1480552939167809558" class="btn">Select Plan</a>
-                </div>
-            </div>
-
-            <!-- Emerald Plan -->
-            <div class="price-card">
-                <div class="card-header">
-                    <h3>🐉 Emerald</h3>
-                    <div class="price">₹1,500 <span>/ month</span></div>
-                </div>
-                <div class="velocity-addon">🛡️ Free 17 Tbit DDoS Protected Velocity Server</div>
-                <ul class="specs-list">
-                    <li>⚡ CPU: <span>350% Limit</span></li>
-                    <li>📟 Processor: <span>AMD EPYC 7763</span></li>
-                    <li>💾 RAM: <span>12 GB DDR4</span></li>
-                    <li>📦 Storage: <span>140 GB NVMe SSD</span></li>
-                    <li>🎁 Features: <span>2 Allocations, 2 Backups</span></li>
-                </ul>
-                <div class="card-footer">
-                    <a href="https://discord.com/channels/1459543372657201321/1480552939167809558" class="btn">Select Plan</a>
-                </div>
-            </div>
-
-            <!-- Netherite Plan -->
-            <div class="price-card">
-                <div class="card-header">
-                    <h3>👑 Netherite (Ultimate)</h3>
-                    <div class="price">₹2,000 <span>/ month</span></div>
-                </div>
-                <div class="velocity-addon">🛡️ Free 17 Tbit DDoS Protected Velocity Server</div>
-                <ul class="specs-list">
-                    <li>⚡ CPU: <span>500% Limit</span></li>
-                    <li>📟 Processor: <span>AMD EPYC 7763</span></li>
-                    <li>💾 RAM: <span>16 GB DDR4</span></li>
-                    <li>📦 Storage: <span>200 GB NVMe SSD</span></li>
-                    <li>🎁 Features: <span>2 Allocations, 6 Backups</span></li>
-                </ul>
-                <div class="card-footer">
-                    <a href="https://discord.com/channels/1459543372657201321/1480552939167809558" class="btn">Select Plan</a>
-                </div>
-            </div>
-
-        </div>
-
-        <!-- CUSTOM PRICING BOX -->
-        <div class="custom-plans-box">
-            <h3>🛠️ Custom Plans Available</h3>
-            <p>Need a custom build configuration? We scale seamlessly at <strong>₹125 per GB RAM</strong></p>
-            <div class="custom-grid">
-                <div class="custom-item">3 GB = <strong>₹375</strong></div>
-                <div class="custom-item">5 GB = <strong>₹625</strong></div>
-                <div class="custom-item">7 GB = <strong>₹875</strong></div>
-                <div class="custom-item">20 GB = <strong>₹2,500</strong></div>
-            </div>
-            <br>
-            <button class="btn" style="background-color: transparent; border: 2px solid var(--primary); padding: 10px 25px; margin-top: 15px;">Open a Support Ticket to Get Started</button>
-        </div>
-
+        <select id="demoPosSelect" onchange="renderTimeline()" style="width:auto; padding:7px 10px; font-size:13px;"></select>
+      </div>
+      <ul id="timelineList" class="timeline"></ul>
     </section>
+  </main>
 
-    <!-- Footer area -->
-    <footer>
-        <p>&copy; 2026 Brix.cloud. All rights reserved. Powered by AMD EPYC 7763 Architecture.</p>
-    </footer>
+  <script>
+    const wbRoutes = [
+      {
+        region: "Purba Medinipur",
+        name: "Haldia ↔ Mecheda (via Tamluk & Nandakumar)",
+        type: "NH-116 Express / Local",
+        frequency: "Every 10–15 mins",
+        stops: [
+          { name: "Haldia Township / Chiranjibpur", time: "07:30 AM" },
+          { name: "Haldia City Centre / Durgachak", time: "07:45 AM" },
+          { name: "Sutahata Bus Stand", time: "08:08 AM" },
+          { name: "Chaitanyapur", time: "08:20 AM" },
+          { name: "Mahishadal Cinema More", time: "08:32 AM" },
+          { name: "Nandakumar More", time: "08:48 AM" },
+          { name: "Tamluk Hospital More", time: "09:05 AM" },
+          { name: "Mecheda Station More", time: "09:30 AM" },
+          { name: "Mecheda Central Bus Stand", time: "09:35 AM" }
+        ]
+      },
+      {
+        region: "Purba Medinipur",
+        name: "Haldia ↔ Mecheda (via Geonkhali & Mahishadal)",
+        type: "Private Local Bus",
+        frequency: "Every 20–25 mins",
+        stops: [
+          { name: "Haldia Durgachak Bus Stand", time: "08:00 AM" },
+          { name: "Sutahata", time: "08:25 AM" },
+          { name: "Geonkhali More", time: "08:40 AM" },
+          { name: "Mahishadal Rajbari", time: "08:52 AM" },
+          { name: "Tamluk Maniktala More", time: "09:20 AM" },
+          { name: "Mecheda Bus Stand", time: "09:45 AM" }
+        ]
+      },
+      {
+        region: "Purba Medinipur",
+        name: "Brajalalchak ↔ Mecheda Local",
+        type: "Private Local Bus",
+        frequency: "Every 15–20 mins",
+        stops: [
+          { name: "Brajalalchak More", time: "08:00 AM" },
+          { name: "Brajalalchak Bazar", time: "08:06 AM" },
+          { name: "Chaltakhali More", time: "08:15 AM" },
+          { name: "Deulti Stand", time: "08:25 AM" },
+          { name: "Mecheda Station More", time: "08:38 AM" },
+          { name: "Mecheda Bus Stand", time: "08:45 AM" }
+        ]
+      },
+      {
+        region: "Purba Medinipur",
+        name: "Mecheda ↔ Kolaghat ↔ Panskura",
+        type: "Local Connector Bus",
+        frequency: "Every 15 mins",
+        stops: [
+          { name: "Mecheda Bus Stand", time: "08:30 AM" },
+          { name: "Kolaghat Thermal Gate", time: "08:48 AM" },
+          { name: "Kolaghat Station More", time: "08:55 AM" },
+          { name: "Panskura Station Road", time: "09:22 AM" }
+        ]
+      },
+      {
+        region: "Purba Medinipur",
+        name: "Haldia ↔ Kukrahati ↔ Geonkhali",
+        type: "Haldia Local Shuttle",
+        frequency: "Every 15 mins",
+        stops: [
+          { name: "Haldia Gate / Port Township", time: "09:00 AM" },
+          { name: "Durgachak Colony", time: "09:12 AM" },
+          { name: "Kukrahati Ferry Ghat", time: "09:28 AM" },
+          { name: "Sutahata Bazar", time: "09:42 AM" },
+          { name: "Geonkhali Ferry Ghat", time: "10:05 AM" }
+        ]
+      },
+      {
+        region: "Purba Medinipur",
+        name: "Tamluk ↔ Nandigram (via Chandipur)",
+        type: "Private District Bus",
+        frequency: "Every 20 mins",
+        stops: [
+          { name: "Tamluk Bus Stand", time: "08:15 AM" },
+          { name: "Nandakumar More", time: "08:35 AM" },
+          { name: "Chandipur Bazar", time: "09:02 AM" },
+          { name: "Nandigram Bus Stand", time: "09:38 AM" }
+        ]
+      },
+      {
+        region: "Howrah & Purba Medinipur",
+        name: "Howrah ↔ Bagnan ↔ Kolaghat ↔ Mecheda",
+        type: "NH-16 Highway Local",
+        frequency: "Every 20 mins",
+        stops: [
+          { name: "Howrah New Bus Stand", time: "08:00 AM" },
+          { name: "Santragachi Station", time: "08:20 AM" },
+          { name: "Uluberia", time: "09:05 AM" },
+          { name: "Bagnan Station Road", time: "09:30 AM" },
+          { name: "Kolaghat Bridge More", time: "09:50 AM" },
+          { name: "Mecheda Bus Stand", time: "10:05 AM" }
+        ]
+      }
+    ];
 
+    let matchingRoutes = [];
+    let selectedRouteIdx = 0;
+
+    // Populate autocomplete suggestions for stops
+    function populateStopsDatalist() {
+      const allStops = new Set();
+      wbRoutes.forEach(r => r.stops.forEach(s => allStops.add(s.name)));
+      const datalist = document.getElementById("stopsList");
+      allStops.forEach(stopName => {
+        const opt = document.createElement("option");
+        opt.value = stopName;
+        datalist.appendChild(opt);
+      });
+    }
+
+    function findLocalBuses() {
+      const fromQ = document.getElementById("fromInput").value.trim().toLowerCase();
+      const toQ = document.getElementById("toInput").value.trim().toLowerCase();
+
+      matchingRoutes = wbRoutes.filter(route => {
+        const hasFrom = !fromQ || route.stops.some(s => s.name.toLowerCase().includes(fromQ));
+        const hasTo = !toQ || route.stops.some(s => s.name.toLowerCase().includes(toQ));
+        return hasFrom && hasTo;
+      });
+
+      const resultsDiv = document.getElementById("busResults");
+      const heading = document.getElementById("resultsHeading");
+      resultsDiv.innerHTML = "";
+
+      if (matchingRoutes.length === 0) {
+        heading.textContent = "Available Buses (0)";
+        resultsDiv.innerHTML = `<p style="color:var(--muted); margin:4px 0;">No direct bus found for this route. Try searching Haldia, Mecheda, Tamluk, Brajalalchak, or Howrah.</p>`;
+        document.getElementById("timelineCard").style.display = "none";
+        return;
+      }
+
+      heading.textContent = `Available Buses (${matchingRoutes.length})`;
+      document.getElementById("timelineCard").style.display = "block";
+      selectedRouteIdx = 0;
+
+      matchingRoutes.forEach((route, idx) => {
+        const div = document.createElement("div");
+        div.className = "bus-item" + (idx === 0 ? " active" : "");
+        div.onclick = () => selectRoute(idx);
+        div.innerHTML = `
+          <div>
+            <div class="bus-item-title">${route.name}</div>
+            <div class="bus-item-sub">${route.type} • ${route.frequency}</div>
+          </div>
+          <span class="demo-pill">VIEW</span>
+        `;
+        resultsDiv.appendChild(div);
+      });
+
+      setupDemoSelector();
+      renderTimeline();
+    }
+
+    function selectRoute(idx) {
+      selectedRouteIdx = idx;
+      document.querySelectorAll(".bus-item").forEach((el, i) => {
+        el.classList.toggle("active", i === idx);
+      });
+      setupDemoSelector();
+      renderTimeline();
+    }
+
+    function setupDemoSelector() {
+      const route = matchingRoutes[selectedRouteIdx];
+      const sel = document.getElementById("demoPosSelect");
+      sel.innerHTML = "";
+      route.stops.forEach((stop, i) => {
+        const opt = document.createElement("option");
+        opt.value = i;
+        opt.textContent = `Demo: Near ${stop.name}`;
+        sel.appendChild(opt);
+      });
+      sel.value = Math.min(2, route.stops.length - 1);
+    }
+
+    function renderTimeline() {
+      const route = matchingRoutes[selectedRouteIdx];
+      if (!route) return;
+
+      const currentIdx = Number(document.getElementById("demoPosSelect").value || 0);
+      document.getElementById("busTitle").textContent = route.name;
+      document.getElementById("busMeta").textContent = `${route.region} • ${route.type} • ${route.frequency}`;
+
+      const listEl = document.getElementById("timelineList");
+      listEl.innerHTML = "";
+
+      route.stops.forEach((stop, i) => {
+        const li = document.createElement("li");
+        li.className = "stop";
+        let note = "Upcoming stop";
+        if (i < currentIdx) {
+          li.classList.add("passed");
+          note = "Departed";
+        } else if (i === currentIdx) {
+          li.classList.add("current");
+          note = "🚌 Bus is currently near this stop (Sample)";
+        }
+
+        li.innerHTML = `
+          <div class="marker-col">
+            <span class="dot"></span>
+            <span class="line"></span>
+          </div>
+          <div class="stop-content">
+            <div class="stop-header">
+              <span class="stop-name">${stop.name}</span>
+              <span class="stop-time">${stop.time}</span>
+            </div>
+            <div class="stop-note">${note}</div>
+          </div>
+        `;
+        listEl.appendChild(li);
+      });
+    }
+
+    populateStopsDatalist();
+    findLocalBuses();
+  </script>
 </body>
 </html>
